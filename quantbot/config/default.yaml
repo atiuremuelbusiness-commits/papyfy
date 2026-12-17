@@ -1,0 +1,52 @@
+# Configuration par défaut de QuantBot (SIMULATION UNIQUEMENT).
+# Toute modification des paramètres de stratégie doit repasser par le protocole
+# de validation (docs/PROTOCOL.md). Ne pas optimiser sur la période holdout.
+
+mode: simulation            # simulation | paper | live (live verrouillé : voir live/)
+
+universe: [BTCUSDT, ETHUSDT, BNBUSDT, XRPUSDT, LTCUSDT, ADAUSDT]
+
+periods:
+  start: "2018-01-01"
+  in_sample_end: "2022-12-31"     # recherche + sélection
+  holdout_start: "2023-01-01"     # hors échantillon final, évalué UNE fois
+
+costs:                       # modèle de coûts de base (contrat perpétuel USDT-M)
+  commission_bps: 5.0        # taker par côté
+  maker_bps: 2.0             # ordres limites
+  slippage_bps: {BTCUSDT: 2.0, ETHUSDT: 2.0, default: 5.0}
+  half_spread_bps: {BTCUSDT: 0.5, ETHUSDT: 0.5, default: 2.0}
+  funding: true              # funding réel Binance, 1 bp/8h avant 2020 si absent
+  default_funding_8h: 0.0001
+
+risk:
+  risk_per_trade: 0.005      # 0.5 % du capital entre entrée et stop (ensemble 3 stratégies)
+  max_positions: 6
+  max_position_leverage: 1.5 # notionnel / capital par position
+  max_gross_leverage: 3.0    # exposition totale
+  max_same_direction: 4
+  daily_loss_limit: 0.03     # -3 % sur la journée UTC -> plus d'entrées ce jour
+  max_drawdown_kill: 0.25    # -25 % du plus haut -> arrêt d'urgence
+  dd_throttle: [[0.10, 0.5], [0.15, 0.25]]  # au-delà de 10 % de DD, risque x0.5 ...
+  max_spread_mult: 3.0       # refus si spread > 3x spread normal
+  max_bar_range_atr: 4.0     # bougie anormale (range > 4 ATR) -> pas d'entrée
+  initial_equity: 100000
+
+macro:
+  enabled: true
+  vix_uncertain: 30          # VIX >= 30 -> forte incertitude
+  vix_jump: 0.35             # VIX +35 % sur 5 jours -> forte incertitude
+  # Biais directionnel macro TESTÉ puis REJETÉ (dégrade le Sharpe walk-forward, voir
+  # docs/CHANGELOG_RESEARCH.md). Seule la suspension en forte incertitude est gardée
+  # (surcouche de protection : DD walk-forward 22 % -> 17 %, Sharpe inchangé).
+  multipliers:
+    bullish: {long: 1.0, short: 1.0}
+    bearish: {long: 1.0, short: 1.0}
+    neutral: {long: 1.0, short: 1.0}
+    uncertain: {long: 0.0, short: 0.0}
+  event_blackout: false      # testé : aucun gain en walk-forward
+  event_blackout_hours: 2    # si activé : pas d'entrée +-2h autour de FOMC / NFP / events.csv
+
+system:                      # système final figé au 2022-12-31 (config/frozen_params.json)
+  strategies: [donchian_trend, tsmom, squeeze_breakout]
+  params_file: config/frozen_params.json

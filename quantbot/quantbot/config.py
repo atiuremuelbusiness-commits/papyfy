@@ -1,0 +1,19 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load_config(path: str | Path | None = None) -> dict:
+    p = Path(path) if path else ROOT / "config" / "default.yaml"
+    with open(p) as f:
+        return yaml.safe_load(f)
+
+
+def per_symbol(value, symbol: str):
+    if isinstance(value, dict):
+        return value.get(symbol, value.get("default"))
+    return value

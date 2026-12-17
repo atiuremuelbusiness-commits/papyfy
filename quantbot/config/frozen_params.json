@@ -1,0 +1,14 @@
+{
+  "donchian_trend": {
+    "n_entry": 120,
+    "k": 5.0
+  },
+  "tsmom": {
+    "lookback": 28,
+    "k": 3.0
+  },
+  "squeeze_breakout": {
+    "pct": 0.2,
+    "trail": 4.5
+  }
+}
