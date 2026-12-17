@@ -139,9 +139,11 @@ def main():
 
 TEMPLATE = r"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>QuantBot — tableau de bord</title>
+<meta name="claude:search" content="Tableau de bord de recherche d'un robot de trading crypto simulé : courbes de capital hors échantillon comparées à la détention de BTC, drawdown, critères de validation statistique, scénarios de coûts, walk-forward et étude comparative des stratégies. Rapport de backtest quantitatif en français, avec tableaux et graphiques interactifs.">
 <style>
 :root{--s1:#257de0;--s2:#f47230;--s3:#00b894;--surface:#fff;--plane:#f9f9f9;--ink:#191919;--ink2:#666;--grid:#e6e6e6;--ok:#0aac23;--ko:#dc3c3d}
-@media (prefers-color-scheme:dark){:root{--s1:#338ced;--s2:#e76624;--s3:#00a888;--surface:#191919;--plane:#0b0b0b;--ink:#efefef;--ink2:#9c9c9c;--grid:#2e2e2e}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--s1:#338ced;--s2:#e76624;--s3:#00a888;--surface:#191919;--plane:#0b0b0b;--ink:#efefef;--ink2:#9c9c9c;--grid:#2e2e2e}}
+:root[data-theme=dark]{--s1:#338ced;--s2:#e76624;--s3:#00a888;--surface:#191919;--plane:#0b0b0b;--ink:#efefef;--ink2:#9c9c9c;--grid:#2e2e2e}
 *{box-sizing:border-box}body{margin:0;background:var(--plane);color:var(--ink);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
 main{max-width:1120px;margin:0 auto;padding:24px 16px 64px}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:36px 0 8px}h3{font-size:15px;margin:18px 0 6px}
 .muted{color:var(--ink2)}.banner{border-left:4px solid var(--ko);background:var(--surface);padding:12px 16px;border-radius:8px;margin:16px 0}
