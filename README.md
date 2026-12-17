@@ -19,6 +19,7 @@ Le modèle est freemium : gratuit, Premium et Pro, avec paiement par Stripe. Le 
 | [docs/MISE-EN-LIGNE.md](docs/MISE-EN-LIGNE.md) | Checklist, services externes, clés, coûts mensuels |
 | [docs/RAPPORT.md](docs/RAPPORT.md) | Ce qui fonctionne et ce qui reste à faire (rapport honnête) |
 | [docs/MARKETING.md](docs/MARKETING.md) | Concurrence, positionnement, kit marketing |
+| [docs/ETUDE-OPPORTUNITES-2026.md](docs/ETUDE-OPPORTUNITES-2026.md) | Étude d'opportunités commerciales et juridiques (décembre 2026) |
 
 ## Installation locale (développement)
 
