@@ -1,0 +1,4 @@
+data/
+results/*.html
+__pycache__/
+*.pyc
