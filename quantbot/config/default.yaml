@@ -47,6 +47,19 @@ macro:
   event_blackout: false      # testé : aucun gain en walk-forward
   event_blackout_hours: 2    # si activé : pas d'entrée +-2h autour de FOMC / NFP / events.csv
 
-system:                      # système final figé au 2022-12-31 (config/frozen_params.json)
-  strategies: [donchian_trend, tsmom, squeeze_breakout]
-  params_file: config/frozen_params.json
+system:
+  # V2 candidat (paper trading prospectif uniquement, NON validé) : donchian + tsmom,
+  # paramètres ré-optimisés tous les 6 mois sur les 24 mois précédents
+  # (scripts/reoptimize.py -> config/live_params.json).
+  strategies: [donchian_trend, tsmom]
+  params_file: config/live_params.json
+  # V1 (figé au 2022-12-31, évalué sur holdout, non validé) : pour reproduire
+  # strategies: [donchian_trend, tsmom, squeeze_breakout] ; params_file: config/frozen_params.json
+
+live:                        # exécution autonome (python -m quantbot.live.runner)
+  broker: paper              # paper | mt5  (mt5 = dry-run tant que le réel n'est pas autorisé)
+  start: "2026-06-01"        # début du rejeu moteur (>= 6 mois pour amorcer les indicateurs : géré)
+  max_data_age_h: 2
+  max_live_spread: 0.002     # 0,2 % : au-delà, aucune entrée
+  symbol_map: {BTCUSDT: BTCUSD, ETHUSDT: ETHUSD, BNBUSDT: BNBUSD, XRPUSDT: XRPUSD,
+               LTCUSDT: LTCUSD, ADAUSDT: ADAUSD}

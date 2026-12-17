@@ -30,3 +30,21 @@
   donchian n=120 k=5 ; tsmom L=28 k=3 ; squeeze pct=0,2 trail=4,5.
 - Fragilités relevées AVANT le holdout : tsmom = pic (L=14/56 bien pires) ; squeeze très
   sensible au trailing (trail=3 négatif).
+
+## 2026-12-17 — Holdout, robustesse : V1 NON VALIDÉ
+- Holdout (une exécution) : +22,6 %, Sharpe 0,47, PF 1,15, DD 13,8 % ; coûts x2 : Sharpe 0,23 ;
+  coûts x3 : ≈ 0. TSMOM perd (PF 0,79) ; ventes perdantes.
+- WF prolongé 2023-2026 : ens3 Sharpe 0,30, PF 1,04 (< critère 0,5 / 1,1). Squeeze s'effondre.
+- DSR (375 essais) ≈ 0,0001 ; PSR un seul essai 0,83 ; P(Sharpe ≤ 0) bootstrap 24 %.
+- Sensibilité ±25 % sur holdout : plusieurs perturbations ramènent le Sharpe à ≈ 0.
+- Erreur de méthode reconnue : la perte des ventes était visible dans le WF IS et n'a pas
+  été exploitée avant le holdout.
+
+## 2026-12-17 — Itération 2 (données 2023+ CONTAMINÉES)
+- Bug corrigé : clé du cache de signaux sans `allow_short` (n'affectait que l'itération 2,
+  test de régression ajouté).
+- H1 long-only : meilleur en WF IS, pire en 2023-2026 -> rejeté.
+- H2 sans squeeze : ens2 (donchian + tsmom, long/short) WF 2023-2026 Sharpe 0,78 (x1) /
+  0,62 (x2), PF 1,19 / 1,12, DD 6,5 %.
+- Décision : ens2 + ré-optimisation semestrielle + surcouche incertitude = CANDIDAT V2
+  pour paper trading prospectif (critères dans docs/IMPROVEMENT_PLAN.md). Non validé.

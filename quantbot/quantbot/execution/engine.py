@@ -54,6 +54,8 @@ class BacktestResult:
     trades: pd.DataFrame
     risk_events: list
     rejected: dict = field(default_factory=dict)
+    open_state: list = field(default_factory=list)   # positions / ordres en cours à la fin
+    killed: bool = False
 
 
 def _align(sig: pd.DataFrame, tf: str, index: pd.DatetimeIndex) -> dict:
@@ -97,7 +99,7 @@ class Engine:
                 "fund": costs.funding_series(funding.get(sym, pd.Series(dtype=float)), idx),
             }
             for st in strategies:
-                key = (st.name, repr(st.params), sym)
+                key = (st.name, repr(st.params), st.allow_short, sym)
                 if signal_cache is not None and key in signal_cache:
                     sig = signal_cache[key]
                 else:
@@ -307,4 +309,16 @@ class Engine:
 
         equity = pd.Series(eq, index=idx, name="equity")
         tr = pd.DataFrame(trades)
-        return BacktestResult(equity, tr, rm.state.events, rejected)
+        state = []
+        for sv in self.sleeves:
+            pend = sv.pend_mkt or sv.pend_lim
+            if sv.pos or pend or sv.pend_exit:
+                state.append({
+                    "sleeve": f"{sv.strategy.name}:{sv.symbol}", "strategy": sv.strategy.name,
+                    "symbol": sv.symbol, "side": sv.pos, "qty": sv.qty, "entry": sv.entry,
+                    "stop": sv.stop, "tp": sv.tp, "entry_time": str(idx[sv.entry_i]) if sv.pos else None,
+                    "pending_exit": sv.pend_exit,
+                    "pending_entry": ({k: (float(v) if isinstance(v, (int, float, np.floating)) else v)
+                                       for k, v in pend.items()} if pend else None),
+                })
+        return BacktestResult(equity, tr, rm.state.events, rejected, state, rm.state.killed)

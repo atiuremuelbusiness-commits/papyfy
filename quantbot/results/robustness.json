@@ -1,0 +1,427 @@
+{
+  "mc_holdout_trades": {
+    "n_trades": 850,
+    "final_p5": -0.10095530701897845,
+    "final_p50": 0.22025698382975933,
+    "final_p95": 0.72014730111726,
+    "p_loss": 0.1465,
+    "mdd_p50": 0.1280082080747652,
+    "mdd_p95": 0.23276246783386398,
+    "mdd_p99": 0.28585397619786473,
+    "perm_mdd_p95": 0.1887989434725607
+  },
+  "mc_holdout_sharpe": {
+    "sharpe_p5": -0.5179091865697706,
+    "sharpe_p50": 0.36947542955136153,
+    "sharpe_p95": 1.2051513013322765,
+    "p_sharpe_le_0": 0.2448
+  },
+  "dsr": {
+    "n_trials": 375,
+    "sr_trials_std": 0.7777124142019254,
+    "holdout_sharpe": 0.4706233809106999,
+    "DSR_holdout": 9.940161849054623e-05,
+    "PSR_holdout_single_trial": 0.8299751880835513
+  },
+  "regimes": [
+    {
+      "axe": "tendance BTC",
+      "r\u00e9gime": "bear",
+      "jours": 707,
+      "rendement_annualis\u00e9": 0.04588970062329807,
+      "sharpe": 0.3715640447373733
+    },
+    {
+      "axe": "tendance BTC",
+      "r\u00e9gime": "bull",
+      "jours": 1349,
+      "rendement_annualis\u00e9": 0.13943724271452765,
+      "sharpe": 0.911797733965437
+    },
+    {
+      "axe": "tendance BTC",
+      "r\u00e9gime": "range",
+      "jours": 468,
+      "rendement_annualis\u00e9": 0.10365687559197223,
+      "sharpe": 0.8370951067513441
+    },
+    {
+      "axe": "volatilit\u00e9",
+      "r\u00e9gime": "high_vol",
+      "jours": 632,
+      "rendement_annualis\u00e9": 0.05672393628687137,
+      "sharpe": 0.3304558024130257
+    },
+    {
+      "axe": "volatilit\u00e9",
+      "r\u00e9gime": "low_vol",
+      "jours": 1892,
+      "rendement_annualis\u00e9": 0.12325938097585085,
+      "sharpe": 0.9647536041819228
+    },
+    {
+      "axe": "macro",
+      "r\u00e9gime": "bearish",
+      "jours": 374,
+      "rendement_annualis\u00e9": 0.09445992209139761,
+      "sharpe": 0.9893034428529249
+    },
+    {
+      "axe": "macro",
+      "r\u00e9gime": "bullish",
+      "jours": 509,
+      "rendement_annualis\u00e9": 0.12209142816797998,
+      "sharpe": 0.8441365057667801
+    },
+    {
+      "axe": "macro",
+      "r\u00e9gime": "neutral",
+      "jours": 1393,
+      "rendement_annualis\u00e9": 0.11214964175132874,
+      "sharpe": 0.7205830245192566
+    },
+    {
+      "axe": "macro",
+      "r\u00e9gime": "uncertain",
+      "jours": 248,
+      "rendement_annualis\u00e9": 0.06193257169486714,
+      "sharpe": 0.742685133813275
+    }
+  ],
+  "drawdowns_holdout": [
+    {
+      "start": "2023-01-16",
+      "trough": "2023-10-15",
+      "recovery": "2024-04-02",
+      "depth": 0.13821995900488115,
+      "days": 441,
+      "worst_strategy": "squeeze_breakout",
+      "worst_symbol": "XRPUSDT",
+      "short_pnl_share": 0.6086636928338426
+    },
+    {
+      "start": "2024-04-03",
+      "trough": "2025-07-04",
+      "recovery": "2025-10-02",
+      "depth": 0.11643689805313717,
+      "days": 546,
+      "worst_strategy": "squeeze_breakout",
+      "worst_symbol": "BTCUSDT",
+      "short_pnl_share": 0.3515114667075044
+    },
+    {
+      "start": "2026-06-06",
+      "trough": "2026-08-02",
+      "recovery": "2026-08-20",
+      "depth": 0.0829607403593764,
+      "days": 74,
+      "worst_strategy": "squeeze_breakout",
+      "worst_symbol": "BNBUSDT",
+      "short_pnl_share": 1.9346865348642754
+    },
+    {
+      "start": "2026-08-21",
+      "trough": "2026-11-07",
+      "recovery": "non r\u00e9cup\u00e9r\u00e9",
+      "depth": 0.07767787574591745,
+      "days": 101,
+      "worst_strategy": "donchian_trend",
+      "worst_symbol": "BTCUSDT",
+      "short_pnl_share": -0.383945794786326
+    },
+    {
+      "start": "2026-02-05",
+      "trough": "2026-04-06",
+      "recovery": "2026-06-05",
+      "depth": 0.07633517220169994,
+      "days": 119,
+      "worst_strategy": "squeeze_breakout",
+      "worst_symbol": "BNBUSDT",
+      "short_pnl_share": -0.1839639534533074
+    }
+  ],
+  "sensitivity": [
+    {
+      "param": "donchian_trend.n_entry",
+      "factor": 0.75,
+      "value": 90,
+      "period": "IS",
+      "sharpe": 1.4850848058837125,
+      "ret": 2.1769213652508106,
+      "max_dd": 0.12460437662774992,
+      "pf": 1.811482972194713
+    },
+    {
+      "param": "donchian_trend.n_entry",
+      "factor": 0.75,
+      "value": 90,
+      "period": "holdout",
+      "sharpe": 0.438580396738189,
+      "ret": 0.20591484529664483,
+      "max_dd": 0.1399398045331398,
+      "pf": 1.1398692394422383
+    },
+    {
+      "param": "donchian_trend.n_entry",
+      "factor": 1.25,
+      "value": 150,
+      "period": "IS",
+      "sharpe": 1.4949226606043333,
+      "ret": 2.15943393076709,
+      "max_dd": 0.13993057382616414,
+      "pf": 1.8733392644171374
+    },
+    {
+      "param": "donchian_trend.n_entry",
+      "factor": 1.25,
+      "value": 150,
+      "period": "holdout",
+      "sharpe": 0.43525388023867073,
+      "ret": 0.2013007387858441,
+      "max_dd": 0.13818510427088715,
+      "pf": 1.1325449262686709
+    },
+    {
+      "param": "donchian_trend.k",
+      "factor": 0.75,
+      "value": 3.75,
+      "period": "IS",
+      "sharpe": 1.4769686108587212,
+      "ret": 2.131192501794299,
+      "max_dd": 0.16180813258260252,
+      "pf": 1.8692144931629295
+    },
+    {
+      "param": "donchian_trend.k",
+      "factor": 0.75,
+      "value": 3.75,
+      "period": "holdout",
+      "sharpe": 0.010672829798146412,
+      "ret": -0.009753285408788948,
+      "max_dd": 0.15359321800761383,
+      "pf": 0.9801008736685767
+    },
+    {
+      "param": "donchian_trend.k",
+      "factor": 1.25,
+      "value": 6.25,
+      "period": "IS",
+      "sharpe": 1.4155212358713325,
+      "ret": 1.4426430465325022,
+      "max_dd": 0.10069690135032305,
+      "pf": 1.50126645472886
+    },
+    {
+      "param": "donchian_trend.k",
+      "factor": 1.25,
+      "value": 6.25,
+      "period": "holdout",
+      "sharpe": 0.4218483821848719,
+      "ret": 0.18848115022721013,
+      "max_dd": 0.13625120572810057,
+      "pf": 1.1284889180209468
+    },
+    {
+      "param": "tsmom.lookback",
+      "factor": 0.75,
+      "value": 21,
+      "period": "IS",
+      "sharpe": 1.3714094873678537,
+      "ret": 1.8663443397791433,
+      "max_dd": 0.17812116356641405,
+      "pf": 1.9338638731354496
+    },
+    {
+      "param": "tsmom.lookback",
+      "factor": 0.75,
+      "value": 21,
+      "period": "holdout",
+      "sharpe": 0.05083865720725599,
+      "ret": -0.0006903388029760871,
+      "max_dd": 0.14035072777358304,
+      "pf": 0.9922779181134678
+    },
+    {
+      "param": "tsmom.lookback",
+      "factor": 1.25,
+      "value": 35,
+      "period": "IS",
+      "sharpe": 1.4837306816571991,
+      "ret": 2.1908208629661234,
+      "max_dd": 0.14918054706285333,
+      "pf": 1.9032021358814266
+    },
+    {
+      "param": "tsmom.lookback",
+      "factor": 1.25,
+      "value": 35,
+      "period": "holdout",
+      "sharpe": -0.22266446461223327,
+      "ret": -0.0621487466675793,
+      "max_dd": 0.16594183748877844,
+      "pf": 0.9187259055397866
+    },
+    {
+      "param": "tsmom.k",
+      "factor": 0.75,
+      "value": 2.25,
+      "period": "IS",
+      "sharpe": 1.41233591135954,
+      "ret": 1.6954967739982139,
+      "max_dd": 0.1297401087734159,
+      "pf": 1.5431913995149968
+    },
+    {
+      "param": "tsmom.k",
+      "factor": 0.75,
+      "value": 2.25,
+      "period": "holdout",
+      "sharpe": 0.0899543306098669,
+      "ret": 0.01587148383693293,
+      "max_dd": 0.1625885066202396,
+      "pf": 1.019881936514052
+    },
+    {
+      "param": "tsmom.k",
+      "factor": 1.25,
+      "value": 3.75,
+      "period": "IS",
+      "sharpe": 1.454746183733863,
+      "ret": 1.988452193438075,
+      "max_dd": 0.15491564272473335,
+      "pf": 1.9413779064343444
+    },
+    {
+      "param": "tsmom.k",
+      "factor": 1.25,
+      "value": 3.75,
+      "period": "holdout",
+      "sharpe": 0.49642147670167214,
+      "ret": 0.24060259499457937,
+      "max_dd": 0.13496407446967684,
+      "pf": 1.1548084222826036
+    },
+    {
+      "param": "squeeze_breakout.pct",
+      "factor": 0.75,
+      "value": 0.15,
+      "period": "IS",
+      "sharpe": 1.494361106722111,
+      "ret": 1.562529440147339,
+      "max_dd": 0.08903839711682338,
+      "pf": 1.5823752803929683
+    },
+    {
+      "param": "squeeze_breakout.pct",
+      "factor": 0.75,
+      "value": 0.15,
+      "period": "holdout",
+      "sharpe": 0.44106623820502444,
+      "ret": 0.18986345853248543,
+      "max_dd": 0.1435659542446046,
+      "pf": 1.1517905338852243
+    },
+    {
+      "param": "squeeze_breakout.pct",
+      "factor": 1.25,
+      "value": 0.25,
+      "period": "IS",
+      "sharpe": 1.550659016124743,
+      "ret": 2.417796707709572,
+      "max_dd": 0.13486171097592126,
+      "pf": 1.8700975664149146
+    },
+    {
+      "param": "squeeze_breakout.pct",
+      "factor": 1.25,
+      "value": 0.25,
+      "period": "holdout",
+      "sharpe": 0.5064613358804967,
+      "ret": 0.25242787590760685,
+      "max_dd": 0.13004544733009926,
+      "pf": 1.1472782167541233
+    },
+    {
+      "param": "squeeze_breakout.trail",
+      "factor": 0.75,
+      "value": 3.375,
+      "period": "IS",
+      "sharpe": 1.483532102156965,
+      "ret": 1.3926501607627944,
+      "max_dd": 0.10899578881127658,
+      "pf": 1.5078213620691183
+    },
+    {
+      "param": "squeeze_breakout.trail",
+      "factor": 0.75,
+      "value": 3.375,
+      "period": "holdout",
+      "sharpe": 0.19121456759397698,
+      "ret": 0.0603860692848448,
+      "max_dd": 0.12263714524697722,
+      "pf": 1.0353335974151328
+    },
+    {
+      "param": "squeeze_breakout.trail",
+      "factor": 1.25,
+      "value": 5.625,
+      "period": "IS",
+      "sharpe": 1.394814064457215,
+      "ret": 1.9693148691199727,
+      "max_dd": 0.14920202982955477,
+      "pf": 1.8786444490838368
+    },
+    {
+      "param": "squeeze_breakout.trail",
+      "factor": 1.25,
+      "value": 5.625,
+      "period": "holdout",
+      "sharpe": 0.4576724282987568,
+      "ret": 0.2305669937935113,
+      "max_dd": 0.12957703744199434,
+      "pf": 1.1459105682585369
+    },
+    {
+      "param": "BASE",
+      "factor": 1.0,
+      "value": null,
+      "period": "IS",
+      "sharpe": 1.480679830093773,
+      "ret": 2.1206145555354707,
+      "max_dd": 0.14189675188469386,
+      "pf": 1.85844605814562
+    },
+    {
+      "param": "BASE",
+      "factor": 1.0,
+      "value": null,
+      "period": "holdout",
+      "sharpe": 0.4706233809107029,
+      "ret": 0.22561566543938194,
+      "max_dd": 0.13821995900488115,
+      "pf": 1.1527669886658156
+    }
+  ],
+  "benchmarks": {
+    "WF_IS_2020_2022 | BTC buy&hold": {
+      "total_return": 1.297284348375539,
+      "sharpe": 0.7567337339965192,
+      "max_dd": 0.7662925431645935
+    },
+    "WF_IS_2020_2022 | panier \u00e9quipond\u00e9r\u00e9": {
+      "total_return": 5.965832822165869,
+      "sharpe": 1.189940149876323,
+      "max_dd": 0.7566678259159689
+    },
+    "holdout | BTC buy&hold": {
+      "total_return": 2.5875101930281192,
+      "sharpe": 0.9360863328189563,
+      "max_dd": 0.5297176591351062
+    },
+    "holdout | panier \u00e9quipond\u00e9r\u00e9": {
+      "total_return": 0.9689460252277542,
+      "sharpe": 0.5883630703429288,
+      "max_dd": 0.6578438971594759
+    }
+  }
+}

@@ -68,13 +68,25 @@ def run_backtest(strategies, start, end, cfg=None, cost_mult=1.0, variable_sprea
     return eng.run()
 
 
-def final_system(cfg=None, params=None):
-    """Instancie le système final figé (liste de stratégies)."""
+V1_STRATEGIES = ["donchian_trend", "tsmom", "squeeze_breakout"]
+
+
+def final_system(cfg=None, params=None, strategies=None):
+    """Instancie le système configuré (config: system), ou V1 si demandé."""
     import json
     from quantbot.strategies.registry import FACTORIES
     cfg = cfg or load_config()
+    names = strategies or cfg["system"]["strategies"]
     params = params or json.load(open(ROOT / cfg["system"]["params_file"]))
-    return [FACTORIES[n](**params[n]) for n in cfg["system"]["strategies"]]
+    params = {k: v for k, v in params.items() if not k.startswith("_")}
+    return [FACTORIES[n](**params[n]) for n in names]
+
+
+def v1_system(params=None):
+    """Système V1 figé au 2022-12-31 (celui évalué sur le holdout)."""
+    import json
+    params = params or json.load(open(ROOT / "config" / "frozen_params.json"))
+    return final_system(params=params, strategies=V1_STRATEGIES)
 
 
 def _macro_arrays(index, cfg):

@@ -1,0 +1,16 @@
+{
+  "_meta": {
+    "train_start": "2024-12-01",
+    "train_end": "2026-11-30",
+    "next_reoptimization": "2027-05-30",
+    "procedure": "plateau Sharpe, co\u00fbts x2, grilles 3x3"
+  },
+  "donchian_trend": {
+    "n_entry": 180,
+    "k": 4.0
+  },
+  "tsmom": {
+    "lookback": 56,
+    "k": 4.0
+  }
+}

@@ -109,3 +109,16 @@ def test_stop_wins_when_both_hit():
     eng = Engine({"X": df}, {}, [_Fixed(1, 95.0, 110.0)], RISK, costs)
     tr = eng.run().trades
     assert len(tr) == 1 and tr.iloc[0]["reason"] == "stop" and tr.iloc[0]["exit"] == 95.0
+
+
+def test_signal_cache_respects_allow_short():
+    """Régression : le cache de signaux doit distinguer long-only et long/short."""
+    df = synthetic()
+    costs = CostModel(funding=False)
+    cache = {}
+    a = DonchianTrend(params={"n_entry": 60, "n_exit": 30, "ema": 300, "atr_n": 14, "stop_atr": 4})
+    b = DonchianTrend(params=dict(a.params))
+    b.allow_short = False
+    ta = Engine({"X": df}, {}, [a], RISK, costs, signal_cache=cache).run().trades
+    tb = Engine({"X": df}, {}, [b], RISK, costs, signal_cache=cache).run().trades
+    assert (ta.side == "short").any() and not (tb.side == "short").any()

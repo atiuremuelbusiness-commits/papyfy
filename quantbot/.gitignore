@@ -1,4 +1,9 @@
 data/
-results/*.html
 __pycache__/
 *.pyc
+results/journal.sqlite
+results/paper_state.json
+results/journal_export/
+STOP
+config/LIVE_AUTHORIZED
+.venv/
