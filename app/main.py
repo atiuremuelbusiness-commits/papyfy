@@ -501,6 +501,8 @@ async def billing_checkout(request: Request, lang: str):
         user = auth.current_user(request, db)
         if not user:
             return RedirectResponse(url(lang, "signup"), 303)
+        if not f.get("immediate"):  # express request for immediate start, required before any payment
+            return RedirectResponse(url(lang, "pricing"), 303)
         if not billing.stripe_enabled() or f.get("price") not in get_setting(db, "prices"):
             return RedirectResponse(url(lang, "pricing"), 303)
         if billing.effective_plan(user) != "free" and user.stripe_customer_id:

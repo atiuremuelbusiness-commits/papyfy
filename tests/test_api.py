@@ -400,6 +400,21 @@ def test_webhook_subscription_lifecycle(client):
         assert u.plan == "free"
 
 
+def test_checkout_requires_immediate_start_consent(client, monkeypatch):
+    from app import billing
+    monkeypatch.setattr(billing, "stripe_enabled", lambda: True)
+    monkeypatch.setattr(billing, "checkout_url", lambda *a: "https://checkout.stripe.com/x")
+    c = fresh()
+    signup(c, "consent@example.com")
+    token = csrf_of(c)
+    assert 'name="immediate" required' in c.get("/en/pricing").text
+    r = c.post("/en/billing/checkout", data={"csrf": token, "price": "premium_month"}, follow_redirects=False)
+    assert r.headers["location"] == "/en/pricing"
+    r = c.post("/en/billing/checkout", data={"csrf": token, "price": "premium_month", "immediate": "on"},
+               follow_redirects=False)
+    assert r.headers["location"] == "https://checkout.stripe.com/x"
+
+
 def test_checkout_without_stripe_keys_is_safe(client):
     c = fresh()
     signup(c, "nokeys@example.com")

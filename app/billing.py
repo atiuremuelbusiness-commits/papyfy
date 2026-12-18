@@ -88,7 +88,8 @@ def checkout_url(db, user, key, lang):
         locale=lang if lang in ("en", "fr", "es", "de", "it", "pt") else "auto",
         success_url=f"{config.BASE_URL}/{lang}/dashboard?checkout=success",
         cancel_url=f"{config.BASE_URL}/{lang}/pricing-cancel",
-        subscription_data={"metadata": {"user_id": str(user.id)}},
+        subscription_data={"metadata": {"user_id": str(user.id),
+                                      "immediate_start_consent": datetime.now(timezone.utc).isoformat()}},
     )
     return session.url
 

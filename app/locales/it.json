@@ -59,6 +59,7 @@
     "login_title": "Accedi", "signup_title": "Crea il tuo account gratuito", "email": "E-mail", "password": "Password", "name": "Nome",
     "password_hint": "Almeno 8 caratteri.", "forgot": "Password dimenticata?", "no_account": "Non hai un account?", "have_account": "Hai già un account?",
     "accept_terms": "Accetto i <a href=\"{terms}\">termini</a> e l'<a href=\"{privacy}\">informativa privacy</a>.",
+    "immediate_consent": "Chiedo l'accesso immediato all'abbonamento. Se recedo entro 14 giorni, pagherò in proporzione il servizio già fornito (<a href=\"{terms}\">termini</a>).",
     "reset_title": "Reimposta la password", "reset_send": "Invia link", "reset_sent": "Se esiste un account con questa e-mail, è stato inviato un link.",
     "new_password": "Nuova password", "save": "Salva", "saved_ok": "Salvato.",
     "err_login": "E-mail o password errate.", "err_exists": "Esiste già un account con questa e-mail.", "err_email": "Inserisci un'e-mail valida.",

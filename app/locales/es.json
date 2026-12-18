@@ -59,6 +59,7 @@
     "login_title": "Iniciar sesión", "signup_title": "Crea tu cuenta gratuita", "email": "Correo electrónico", "password": "Contraseña", "name": "Nombre",
     "password_hint": "Al menos 8 caracteres.", "forgot": "¿Olvidaste tu contraseña?", "no_account": "¿Aún no tienes cuenta?", "have_account": "¿Ya tienes cuenta?",
     "accept_terms": "Acepto las <a href=\"{terms}\">condiciones</a> y la <a href=\"{privacy}\">política de privacidad</a>.",
+    "immediate_consent": "Solicito el acceso inmediato a la suscripción. Si ejerzo mi derecho de desistimiento en los 14 días, pagaré a prorrata el servicio ya prestado (<a href=\"{terms}\">condiciones</a>).",
     "reset_title": "Restablecer la contraseña", "reset_send": "Enviar enlace", "reset_sent": "Si existe una cuenta con este correo, se ha enviado un enlace.",
     "new_password": "Nueva contraseña", "save": "Guardar", "saved_ok": "Guardado.",
     "err_login": "Correo o contraseña incorrectos.", "err_exists": "Ya existe una cuenta con este correo.", "err_email": "Introduce un correo válido.",

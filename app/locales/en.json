@@ -59,6 +59,7 @@
     "login_title": "Log in", "signup_title": "Create your free account", "email": "Email", "password": "Password", "name": "Name",
     "password_hint": "At least 8 characters.", "forgot": "Forgot password?", "no_account": "No account yet?", "have_account": "Already have an account?",
     "accept_terms": "I accept the <a href=\"{terms}\">terms</a> and the <a href=\"{privacy}\">privacy policy</a>.",
+    "immediate_consent": "I request immediate access to the subscription. If I withdraw within 14 days, I will pay for the service already provided, pro rata (<a href=\"{terms}\">terms</a>).",
     "reset_title": "Reset your password", "reset_send": "Send reset link", "reset_sent": "If an account exists for this email, a reset link has been sent.",
     "new_password": "New password", "save": "Save", "saved_ok": "Saved.",
     "err_login": "Wrong email or password.", "err_exists": "An account already exists with this email.", "err_email": "Please enter a valid email.",

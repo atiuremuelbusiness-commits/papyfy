@@ -59,6 +59,7 @@
     "login_title": "Entrar", "signup_title": "Crie a sua conta gratuita", "email": "E-mail", "password": "Palavra-passe", "name": "Nome",
     "password_hint": "Pelo menos 8 caracteres.", "forgot": "Esqueceu a palavra-passe?", "no_account": "Ainda não tem conta?", "have_account": "Já tem conta?",
     "accept_terms": "Aceito os <a href=\"{terms}\">termos</a> e a <a href=\"{privacy}\">política de privacidade</a>.",
+    "immediate_consent": "Peço o acesso imediato à assinatura. Se exercer o direito de livre resolução em 14 dias, pagarei proporcionalmente o serviço já prestado (<a href=\"{terms}\">termos</a>).",
     "reset_title": "Redefinir a palavra-passe", "reset_send": "Enviar ligação", "reset_sent": "Se existir uma conta com este e-mail, foi enviada uma ligação.",
     "new_password": "Nova palavra-passe", "save": "Guardar", "saved_ok": "Guardado.",
     "err_login": "E-mail ou palavra-passe incorretos.", "err_exists": "Já existe uma conta com este e-mail.", "err_email": "Introduza um e-mail válido.",

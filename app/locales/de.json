@@ -59,6 +59,7 @@
     "login_title": "Anmelden", "signup_title": "Kostenloses Konto erstellen", "email": "E-Mail", "password": "Passwort", "name": "Name",
     "password_hint": "Mindestens 8 Zeichen.", "forgot": "Passwort vergessen?", "no_account": "Noch kein Konto?", "have_account": "Bereits ein Konto?",
     "accept_terms": "Ich akzeptiere die <a href=\"{terms}\">AGB</a> und die <a href=\"{privacy}\">Datenschutzerklärung</a>.",
+    "immediate_consent": "Ich verlange den sofortigen Zugang zum Abonnement. Bei Widerruf innerhalb von 14 Tagen zahle ich die bereits erbrachte Leistung anteilig (<a href=\"{terms}\">AGB</a>).",
     "reset_title": "Passwort zurücksetzen", "reset_send": "Link senden", "reset_sent": "Falls ein Konto mit dieser E-Mail existiert, wurde ein Link gesendet.",
     "new_password": "Neues Passwort", "save": "Speichern", "saved_ok": "Gespeichert.",
     "err_login": "E-Mail oder Passwort falsch.", "err_exists": "Mit dieser E-Mail existiert bereits ein Konto.", "err_email": "Bitte eine gültige E-Mail eingeben.",

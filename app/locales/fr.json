@@ -59,6 +59,7 @@
     "login_title": "Connexion", "signup_title": "Créez votre compte gratuit", "email": "E-mail", "password": "Mot de passe", "name": "Nom",
     "password_hint": "8 caractères minimum.", "forgot": "Mot de passe oublié ?", "no_account": "Pas encore de compte ?", "have_account": "Déjà un compte ?",
     "accept_terms": "J'accepte les <a href=\"{terms}\">conditions générales</a> et la <a href=\"{privacy}\">politique de confidentialité</a>.",
+    "immediate_consent": "Je demande l'accès immédiat à l'abonnement. Si j'exerce mon droit de rétractation dans les 14 jours, le service déjà fourni restera dû au prorata (<a href=\"{terms}\">conditions</a>).",
     "reset_title": "Réinitialiser le mot de passe", "reset_send": "Envoyer le lien", "reset_sent": "Si un compte existe pour cet e-mail, un lien de réinitialisation a été envoyé.",
     "new_password": "Nouveau mot de passe", "save": "Enregistrer", "saved_ok": "Enregistré.",
     "err_login": "E-mail ou mot de passe incorrect.", "err_exists": "Un compte existe déjà avec cet e-mail.", "err_email": "Saisissez un e-mail valide.",
