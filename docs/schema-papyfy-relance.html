@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schéma de Papyfy Relance</title>
+<meta name="claude:search" content="Schéma explicatif du fonctionnement de Papyfy Relance, un logiciel de relance automatique de factures pour petites entreprises. Un diagramme montre le parcours d'une facture, de l'import du PDF à l'arrêt des relances, et le paiement qui va directement à l'entreprise. Suivent le calendrier des relances, les différences entre clients professionnels et particuliers, et ce que l'outil ne fait pas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1714);--ink:light-dark(#13211d,#e8efe9);--soft:light-dark(#4a5a55,#a9bab3);--card:light-dark(#f3f8ef,#132420);--line:light-dark(#cfdcd3,#2a3f39);--acc:light-dark(#00463c,#e6f5c8);--warn:#ff6f59;--band:#00463c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:#fff;padding:40px 0 120px}
+header p{max-width:68ch;color:#e6f5c8;font-size:17px;margin:14px 0 0}
+.fig{margin:-90px auto 0;max-width:1240px;padding:0 20px}
+figure{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
+svg{display:block;width:100%;height:auto;color:var(--ink);font-family:Inter,sans-serif}
+figcaption{color:var(--soft);font-size:14px;margin-top:12px;max-width:80ch}
+.box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.who{fill:var(--bg);stroke:currentColor;stroke-width:1.5}
+.ln{stroke:currentColor;stroke-width:1.6;fill:none}
+.money{stroke:var(--acc);stroke-width:3;fill:none}
+.zone{fill:none;stroke:var(--warn);stroke-width:2;stroke-dasharray:7 6}
+.t{font-size:14px;font-weight:600;fill:currentColor}
+.s{font-size:12px;fill:var(--soft)}
+.l{font-size:12px;fill:currentColor}
+.acc{fill:var(--acc);font-weight:600}
+.warn{fill:var(--warn);font-weight:600}
+section{padding:48px 0 8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;list-style:none;padding:0;margin:0}
+.steps li{background:var(--card);border-radius:12px;padding:16px}
+.steps b{display:block;font-family:"Inter Tight",sans-serif;font-size:26px;color:var(--acc)}
+.steps span{color:var(--soft);font-size:15px}
+.mid{outline:2px solid var(--acc)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.two div{border:1px solid var(--line);border-radius:12px;padding:20px}
+.two h3{margin:0 0 8px;font-size:18px}
+ul{margin:0;padding-left:20px}
+.no li{margin-bottom:6px}
+.no li::marker{color:var(--warn)}
+footer{color:var(--soft);font-size:14px;padding:40px 0 48px}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>Comment fonctionne Papyfy Relance</h1>
+  <p>L'entreprise dépose ses factures, valide ce que l'outil a lu, puis les relances partent toutes seules, en son nom, jusqu'au paiement. L'argent va toujours directement du client à l'entreprise : Papyfy n'y touche jamais.</p>
+ </div>
+</header>
+
+<div class="fig">
+<figure>
+<svg viewBox="0 0 1000 530" role="img" aria-label="Parcours d'une facture dans Papyfy Relance : import, lecture automatique, validation par l'entreprise, calendrier, envoi des relances au client final, arrêt quand il a payé ou conteste. Le paiement va directement du client final au compte de l'entreprise, hors de Papyfy.">
+ <defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+  <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker>
+ </defs>
+
+ <!-- Zone Papyfy -->
+ <rect class="zone" x="248" y="18" width="502" height="390" rx="14"/>
+ <text class="warn" x="262" y="40" font-size="13">Papyfy Relance (logiciel) : aucun argent ne passe ici</text>
+
+ <!-- Acteurs -->
+ <rect class="who" x="20" y="60" width="170" height="76" rx="10"/>
+ <text class="t" x="105" y="92" text-anchor="middle">Votre client</text>
+ <text class="s" x="105" y="112" text-anchor="middle">la TPE qui facture</text>
+
+ <rect class="who" x="806" y="272" width="176" height="76" rx="10"/>
+ <text class="t" x="894" y="304" text-anchor="middle">Client final</text>
+ <text class="s" x="894" y="324" text-anchor="middle">celui qui doit payer</text>
+
+ <rect class="who" x="20" y="440" width="180" height="76" rx="10" style="stroke:var(--acc);stroke-width:2.5"/>
+ <text class="t" x="110" y="472" text-anchor="middle">Compte de la TPE</text>
+ <text class="s" x="110" y="492" text-anchor="middle">banque ou son Stripe</text>
+
+ <!-- Étapes -->
+ <rect class="box" x="262" y="60" width="204" height="62" rx="10"/>
+ <text class="t" x="276" y="86">1. Import</text>
+ <text class="s" x="276" y="106">PDF ou transfert par e-mail</text>
+
+ <rect class="box" x="532" y="60" width="204" height="62" rx="10"/>
+ <text class="t" x="546" y="86">2. Lecture automatique</text>
+ <text class="s" x="546" y="106">n°, montant, échéance, e-mail</text>
+
+ <rect class="box" x="532" y="166" width="204" height="62" rx="10"/>
+ <text class="t" x="546" y="192">3. Validation par la TPE</text>
+ <text class="s" x="546" y="212">obligatoire avant toute relance</text>
+
+ <rect class="box" x="262" y="166" width="204" height="62" rx="10"/>
+ <text class="t" x="276" y="192">4. Calendrier</text>
+ <text class="s" x="276" y="212">J-3, J+1, J+8, J+15, J+30</text>
+
+ <rect class="box" x="532" y="272" width="204" height="62" rx="10"/>
+ <text class="t" x="546" y="298">5. Envoi des relances</text>
+ <text class="s" x="546" y="318">signées au nom de la TPE</text>
+
+ <rect class="box" x="262" y="272" width="204" height="62" rx="10"/>
+ <text class="t" x="276" y="298">6. Arrêt automatique</text>
+ <text class="s" x="276" y="318">payé, contesté ou 5 relances</text>
+
+ <!-- Flèches -->
+ <line class="ln" x1="190" y1="91" x2="258" y2="91" marker-end="url(#a)"/>
+ <text class="l" x="196" y="80">dépose</text>
+ <line class="ln" x1="466" y1="91" x2="528" y2="91" marker-end="url(#a)"/>
+ <text class="l" x="474" y="80">OCR</text>
+ <line class="ln" x1="634" y1="122" x2="634" y2="162" marker-end="url(#a)"/>
+ <text class="l" x="642" y="147">vérifie, corrige</text>
+ <line class="ln" x1="532" y1="197" x2="470" y2="197" marker-end="url(#a)"/>
+ <text class="l" x="478" y="187">OK</text>
+ <path class="ln" d="M364 228V250H634V268" marker-end="url(#a)"/>
+ <text class="l" x="420" y="244">à chaque date prévue</text>
+ <line class="ln" x1="736" y1="300" x2="802" y2="300" marker-end="url(#a)"/>
+ <text class="l" x="756" y="290">e-mail</text>
+ <path class="ln" d="M806 336H778V378H364V338" marker-end="url(#a)"/>
+ <text class="l" x="470" y="370">« J'ai payé » ou « Je conteste »</text>
+ <path class="ln" d="M262 303H105V140" marker-end="url(#a)"/>
+ <text class="l" x="113" y="230">notifie la TPE</text>
+
+ <!-- Argent -->
+ <path class="money" d="M894 348V478H204" marker-end="url(#m)"/>
+ <text class="acc" x="560" y="468" text-anchor="middle" font-size="13">paiement direct : virement ou lien de paiement de la TPE</text>
+</svg>
+<figcaption>La TPE intervient deux fois : elle dépose ses factures et valide ce que l'outil a lu. Tout le reste est automatique. La ligne verte (le paiement) passe en dehors de la zone Papyfy : c'est ce qui évite les règles du recouvrement pour autrui et des services de paiement.</figcaption>
+</figure>
+</div>
+
+<main class="wrap">
+ <section>
+  <h2>Le calendrier d'une facture</h2>
+  <ol class="steps">
+   <li><b>J-3</b><span>Rappel aimable : « votre facture arrive à échéance »</span></li>
+   <li class="mid"><b>J 0</b><span>Date d'échéance de la facture</span></li>
+   <li><b>J+1</b><span>Facture échue, rappel courtois avec le lien de paiement</span></li>
+   <li><b>J+8</b><span>Deuxième relance, ton neutre</span></li>
+   <li><b>J+15</b><span>Relance ferme ; entre professionnels, pénalités et indemnité de 40 € calculées</span></li>
+   <li><b>J+30</b><span>Dernier rappel ; la TPE décide elle-même d'envoyer ou non une mise en demeure</span></li>
+  </ol>
+ </section>
+
+ <section>
+  <h2>Deux modèles de relance selon le client</h2>
+  <div class="two">
+   <div>
+    <h3>Client professionnel (B2B)</h3>
+    <ul>
+     <li>Pénalités de retard calculées automatiquement</li>
+     <li>Indemnité forfaitaire de recouvrement de 40 €</li>
+     <li>Trois tons au choix : cordial, neutre, ferme</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Client particulier (B2C)</h3>
+    <ul>
+     <li>Pas d'indemnité de 40 € (elle ne s'applique qu'entre professionnels)</li>
+     <li>Intérêts au taux légal seulement après une mise en demeure</li>
+     <li>Ton toujours courtois, jamais menaçant</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <h2>Ce que Papyfy Relance ne fait jamais</h2>
+  <ul class="no">
+   <li>Recevoir ou faire transiter l'argent des clients</li>
+   <li>Relancer en son propre nom ou se présenter comme société de recouvrement</li>
+   <li>Envoyer une relance sur une facture que la TPE n'a pas validée</li>
+   <li>Continuer après un « J'ai payé » ou un « Je conteste »</li>
+   <li>Promettre un taux de recouvrement</li>
+  </ul>
+ </section>
+</main>
+
+<footer class="wrap">Schéma tiré de l'étude d'opportunités du 17 décembre 2026 (docs/ETUDE-OPPORTUNITES-2026.md). Produit au stade de projet : rien n'est encore développé.</footer>
+</body>
+</html>
